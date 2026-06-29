@@ -1,0 +1,29 @@
+services:
+  sparrow-oss:
+    build:
+      context: .
+
+    image: sparrow:oss
+    container_name: sparrow-oss
+    hostname: sparrow-oss
+
+    env_file:
+      - .env
+
+    environment:
+      SHELL: /bin/bash
+      SPARROW_SHELL: /bin/bash
+
+    ports:
+      - "${SPARROW_SSH_PORT:-2223}:22"
+      - "${SPARROW_RDP_PORT:-3390}:3389"
+
+    volumes:
+      - ./data-oss/home:/home/${SPARROW_USER:-sparrow}
+      - ./data-oss/xrdp:/etc/xrdp/certs
+      - ./data-oss/ssh_host:/host-ssh
+
+    cpus: ${SPARROW_CPUS:-2}
+    mem_limit: ${SPARROW_MEMORY:-4g}
+
+    restart: unless-stopped

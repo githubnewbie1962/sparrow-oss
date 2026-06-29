@@ -1,0 +1,6 @@
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+MAILTO=""
+
+30 4 * * * root /usr/bin/apt-get update >> /var/log/sparrow-unattended-upgrades.log 2>&1; /usr/bin/unattended-upgrade -d >> /var/log/sparrow-unattended-upgrades.log 2>&1
